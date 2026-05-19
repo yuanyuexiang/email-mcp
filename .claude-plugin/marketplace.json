@@ -1,0 +1,16 @@
+{
+  "name": "email-mcp",
+  "metadata": {
+    "description": "Single-plugin marketplace shipping the email-mcp Gmail send tool."
+  },
+  "owner": {
+    "name": "yuanyuexiang"
+  },
+  "plugins": [
+    {
+      "name": "email-mcp",
+      "source": "./",
+      "description": "Send Gmail messages (with attachments) via a single MCP tool."
+    }
+  ]
+}

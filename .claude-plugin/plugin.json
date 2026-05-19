@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "email-mcp",
+  "version": "0.1.0",
+  "description": "Send Gmail messages (with attachments) via a single MCP tool.",
+  "author": {
+    "name": "yuanyuexiang"
+  },
+  "license": "MIT",
+  "keywords": ["gmail", "mcp", "email", "send"],
+  "userConfig": {
+    "credentials_path": {
+      "type": "file",
+      "title": "Google OAuth client secrets (credentials.json)",
+      "description": "Path to the OAuth 2.0 Client ID JSON downloaded from Google Cloud Console (Application type: Desktop app). The Gmail API must be enabled and the user added as a Test user.",
+      "required": true
+    }
+  },
+  "mcpServers": {
+    "gmail-send": {
+      "command": "uv",
+      "args": [
+        "--directory",
+        "${CLAUDE_PLUGIN_ROOT}",
+        "run",
+        "--no-sync",
+        "email-mcp"
+      ],
+      "env": {
+        "UV_PROJECT_ENVIRONMENT": "${CLAUDE_PLUGIN_DATA}/.venv",
+        "GMAIL_CREDENTIALS_PATH": "${user_config.credentials_path}",
+        "GMAIL_TOKEN_PATH": "${CLAUDE_PLUGIN_DATA}/token.json"
+      }
+    }
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}\"/scripts/bootstrap.sh"
+          }
+        ]
+      }
+    ]
+  }
+}
